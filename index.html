@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olobase · Open source knowledge graph server</title>
+  <meta name="description" content="Open source, self-hosted knowledge graph server: multilingual, sourced data with revision history, a REST API and SPARQL. Wikibase-style data model.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Olobase">
+  <link rel="canonical" href="https://olobase.org/">
+  <meta name="theme-color" content="#3D3D3D">
+
+  <!-- Link previews (Open Graph: LinkedIn, Mastodon, Slack …; Twitter/X card) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Olobase">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://olobase.org/">
+  <meta property="og:title" content="Olobase: an open source knowledge graph server">
+  <meta property="og:description" content="Structured, multilingual, sourced data with full revision history, a REST API and SPARQL. Wikibase-style data model, self-hosted. Coming soon.">
+  <meta property="og:image" content="https://olobase.org/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Olobase logo: a hexagonal network of six connected nodes, with the text “A knowledge graph server for structured, sourced data”">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Olobase: an open source knowledge graph server">
+  <meta name="twitter:description" content="Structured, multilingual, sourced data with full revision history, a REST API and SPARQL. Coming soon.">
+  <meta name="twitter:image" content="https://olobase.org/assets/og-image.png">
+
+  <!-- Structured data for search engines (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://olobase.org/#website",
+        "url": "https://olobase.org/",
+        "name": "Olobase",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://olobase.org/#software",
+        "name": "Olobase",
+        "url": "https://olobase.org/",
+        "description": "Open source, self-hosted knowledge graph server: structured, multilingual, sourced data with full revision history, a REST API and SPARQL 1.1, on PostgreSQL and QLever.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Knowledge graph server",
+        "operatingSystem": "Linux, Docker",
+        "softwareVersion": "0.1.0",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isAccessibleForFree": true,
+        "codeRepository": "https://github.com/olobase/olobase",
+        "programmingLanguage": "Rust",
+        "image": "https://olobase.org/assets/icon-512.png",
+        "keywords": "knowledge graph, linked data, RDF, SPARQL, Wikibase, Wikidata, semantic database, open source",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "sameAs": ["https://github.com/olobase"]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <style>
+    @font-face { font-family: 'Space Grotesk'; font-weight: 400; font-display: swap; src: url(assets/fonts/space-grotesk-latin-400-normal.woff2) format('woff2'); }
+    @font-face { font-family: 'Space Grotesk'; font-weight: 500; font-display: swap; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2) format('woff2'); }
+    @font-face { font-family: 'Space Grotesk'; font-weight: 700; font-display: swap; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2) format('woff2'); }
+
+    :root {
+      --grey: #3d3d3d;
+      --yellow: #d6a000;
+      --ink: #2b2b2b;
+      --muted: #5f5f5f;
+      --line: #e6e6e6;
+      --bg: #ffffff;
+      --soft: #faf7ee;
+      --font: 'Space Grotesk', system-ui, sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #ececec; --muted: #a8a8a8; --line: #333; --bg: #1b1b1b; --soft: #232017; color-scheme: dark; }
+      .emblem { color: #fff !important; }
+      .logo-light { display: none; }
+      .logo-dark { display: block !important; }
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 17px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem; }
+
+    header { padding: 2rem 0; }
+    header img { height: 2.6rem; width: auto; display: block; }
+    .logo-dark { display: none; }
+
+    .hero { padding: 4rem 0 3.5rem; display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+    .badge {
+      display: inline-block; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--yellow); color: #000;
+    }
+    h1 { font-weight: 700; letter-spacing: -0.02em; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1; margin: 1.1rem 0 1rem; }
+    .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.8rem; max-width: 34rem; }
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .button {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.2rem; border-radius: 6px;
+      font-weight: 500; text-decoration: none; border: 1.5px solid var(--ink);
+    }
+    .button.primary { background: var(--ink); color: var(--bg); }
+    .button:hover { opacity: 0.85; }
+    .emblem { width: 100%; max-width: 19rem; justify-self: center; color: var(--grey); }
+    .emblem svg { width: 100%; height: auto; display: block; }
+    .emblem .wire { stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 1.6s ease-out forwards; }
+    .emblem .node { transform-box: fill-box; transform-origin: center; animation: pop 0.5s ease-out both; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .emblem .wire, .emblem .node { animation: none; stroke-dashoffset: 0; } }
+
+    section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    h2 { font-weight: 700; letter-spacing: -0.02em; font-size: 1.6rem; margin: 0 0 0.5rem; }
+    .label { font-weight: 500; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.4rem; }
+    .intro { color: var(--muted); max-width: 40rem; margin: 0 0 2rem; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; list-style: none; padding: 0; margin: 0; }
+    .features h3 { font-weight: 700; font-size: 1.05rem; margin: 0 0 0.3rem; display: flex; align-items: center; gap: 0.55rem; }
+    .features h3::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--yellow); flex: none; }
+    .features p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .who { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .who ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+    .who li { margin: 0.25rem 0; }
+
+    .status { background: var(--soft); border-radius: 10px; padding: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .status h3 { font-size: 1rem; margin: 0 0 0.3rem; }
+    .status p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .status .done h3::after { content: ' ✓'; color: var(--yellow); }
+
+    footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+      .emblem { max-width: 12rem; order: -1; justify-self: start; }
+      .features, .who, .status { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="logo-light" src="assets/logo.svg" alt="olobase" width="342" height="110">
+      <img class="logo-dark" src="assets/logo-dark.svg" alt="olobase" width="342" height="110">
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <span class="badge">Coming soon</span>
+          <h1>A knowledge graph server for structured, sourced data.</h1>
+          <p class="lead">
+            Olobase stores what you know as a graph of linked facts, in many languages, with
+            sources and a full revision history. Edit it like a wiki, query it with SPARQL,
+            build on it with a REST API. Open source and self-hosted.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/olobase/olobase">Follow on GitHub</a>
+            <a class="button" href="https://github.com/olobase/olobase-docs">Read the docs</a>
+          </div>
+        </div>
+
+        <!-- The emblem: a complete graph of six nodes inside a hexagonal frame (see the brand guide). -->
+        <div class="emblem" aria-hidden="true">
+          <svg viewBox="0 0 96 96">
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <g stroke-width="2.4">
+                <path class="wire" d="M48 10 L48 86"/><path class="wire" d="M15.1 29 L80.9 67"/><path class="wire" d="M80.9 29 L15.1 67"/>
+                <path class="wire" d="M48 10 L80.9 67" style="animation-delay:.15s"/><path class="wire" d="M48 10 L15.1 67" style="animation-delay:.15s"/>
+                <path class="wire" d="M80.9 29 L48 86" style="animation-delay:.3s"/><path class="wire" d="M15.1 29 L48 86" style="animation-delay:.3s"/>
+                <path class="wire" d="M80.9 29 L15.1 29" style="animation-delay:.45s"/><path class="wire" d="M80.9 67 L15.1 67" style="animation-delay:.45s"/>
+              </g>
+              <path d="M48 10 L80.9 29 L80.9 67 L48 86 L15.1 67 L15.1 29 Z" stroke-width="6.5" stroke-linejoin="round" class="frame"/>
+            </g>
+            <g fill="#d6a000">
+              <circle class="node" cx="48" cy="10" r="7.5" style="animation-delay:1.0s"/>
+              <circle class="node" cx="80.9" cy="29" r="7.5" style="animation-delay:1.1s"/>
+              <circle class="node" cx="80.9" cy="67" r="7.5" style="animation-delay:1.2s"/>
+              <circle class="node" cx="48" cy="86" r="7.5" style="animation-delay:1.3s"/>
+              <circle class="node" cx="15.1" cy="67" r="7.5" style="animation-delay:1.4s"/>
+              <circle class="node" cx="15.1" cy="29" r="7.5" style="animation-delay:1.5s"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <section>
+        <p class="label">What it is</p>
+        <h2>Linked facts, within a solid structure</h2>
+        <p class="intro">
+          Olobase follows the proven data model of Wikibase, the software behind Wikidata, and
+          builds it anew as one small server on PostgreSQL, with QLever for SPARQL.
+        </p>
+        <ul class="features">
+          <li><h3>Statements with sources</h3><p>Items and properties, statements with qualifiers, references and ranks; also "unknown value" and "no value".</p></li>
+          <li><h3>Every change is a revision</h3><p>Full history with author and summary, safe concurrent editing, and deleted entries that can be restored.</p></li>
+          <li><h3>Validated on every write</h3><p>Values are checked against their datatype, links must point to existing entries, and schemas describe what to expect.</p></li>
+          <li><h3>Many languages</h3><p>Labels, descriptions and aliases in any language, with language-aware search and fallback chains.</p></li>
+          <li><h3>SPARQL and RDF</h3><p>Standard SPARQL 1.1, kept in sync within seconds, and every entry as Turtle, N-Triples, RDF/XML or JSON-LD.</p></li>
+          <li><h3>Works with Wikidata</h3><p>Map your entries to Wikidata and other sources through external IDs; the data model stays compatible.</p></li>
+        </ul>
+      </section>
+
+      <section class="who">
+        <div>
+          <p class="label">For whom</p>
+          <h2>Teams who curate knowledge</h2>
+          <ul>
+            <li>Libraries, archives and museums</li>
+            <li>Research projects and infrastructures</li>
+            <li>Organisations building a shared vocabulary or catalogue</li>
+            <li>Developers who need a graph behind their application</li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Why Olobase</p>
+          <h2>Simple to run, open by design</h2>
+          <ul>
+            <li>One server, PostgreSQL and QLever, set up with one command</li>
+            <li>Headless: a REST API first, with a wiki-like control panel</li>
+            <li>Standards over lock-in: SPARQL 1.1, RDF, and OpenID Connect next</li>
+            <li>Apache 2.0 licensed</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <p class="label">Where we are</p>
+        <h2>The road to a first release</h2>
+        <p class="intro">Olobase is under active development. The core works today; the public release follows when the editing experience is complete.</p>
+        <div class="status">
+          <div class="done"><h3>v0.1 · Headless core</h3><p>Data model, validation, revisions, REST API, SPARQL, setup wizard and a basic control panel.</p></div>
+          <div><h3>v0.2 · Editing</h3><p>Diffs, revert, conflict merging, schema-driven forms, single sign-on and a SPARQL editor.</p></div>
+          <div><h3>v0.3 · Scale</h3><p>Search at scale with OpenSearch, batch writes and performance work for millions of entries.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>olobase · open source knowledge graph server · Apache License 2.0</span>
+      <a href="https://github.com/olobase">github.com/olobase</a>
+    </footer>
+  </div>
+</body>
+</html>
