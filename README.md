@@ -1,6 +1,6 @@
 # olobase.org
 
-The website of [Olobase](https://github.com/olobase/olobase), an open source knowledge graph server. For now a single "coming soon" page.
+The website of [Olobase](https://github.com/olobase/olobase), an open source knowledge graph database. For now a single "coming soon" page.
 
 Plain HTML and CSS: no build step, no JavaScript, no external requests (fonts and images are in `assets/`).
 
